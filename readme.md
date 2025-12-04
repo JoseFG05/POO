@@ -1,0 +1,25 @@
+Este trabajo constituye una implementación práctica y educativa de tres patrones de diseño fundamentales en la programación orientada a objetos, específicamente orientados a la categoría de patrones creacionales. El sistema desarrollado simula un entorno real de configuración y ensamblaje de computadoras personalizadas, permitiendo la creación de diferentes tipos de componentes y la construcción de sistemas informáticos completos mediante la aplicación sistemática de principios de diseño de software reconocidos en la industria.
+
+El código se organiza conceptualmente en tres módulos principales, cada uno correspondiente a un patrón de diseño implementado, aunque físicamente todo reside en un único archivo Java para facilitar la compilación y ejecucion.
+
+Patrones de Diseño Implementados
+Patrón Factory Method
+El patrón Factory Method representa uno de los pilares fundamentales de los patrones creacionales y constituye la primera implementación significativa en este trabajo.
+En el contexto de nuestro sistema, el Factory Method se aplica específicamente a la creación de procesadores. La jerarquía de clases comienza con una clase abstracta Processor que define la interfaz común para todos los procesadores del sistema. Esta clase encapsula las propiedades fundamentales que cualquier procesador debe poseer: la marca del fabricante, el número de núcleos de procesamiento, y la frecuencia de operación medida en gigahertz. Adicionalmente, declara un método abstracto process() que cada implementación concreta debe definir según su comportamiento específico.
+Las implementaciones concretas, IntelProcessor y AMDProcessor, extienden esta clase base y proporcionan las especificaciones técnicas reales de procesadores representativos de cada fabricante.
+La abstracción de la creación se logra mediante la clase abstracta ProcessorFactory, que declara el método factoría createProcessor(). Este método representa el núcleo del patrón, estableciendo el contrato que las subclases deben cumplir para crear instancias de procesadores. Las implementaciones concretas de esta factoría, IntelProcessorFactory y AMDProcessorFactory, implementan este método para retornar instancias específicas de sus respectivos procesadores.
+
+Patrón Abstract Factory
+En nuestro sistema, el Abstract Factory se materializa a través de la interfaz ComponentFactory, que define los métodos de creación para tres tipos fundamentales de componentes de computadora: memoria RAM, unidad de procesamiento gráfico (GPU) y dispositivos de almacenamiento. Cada uno de estos componentes se define mediante su propia interfaz (RAM, GPU, Storage), estableciendo el contrato que todas las implementaciones concretas deben cumplir.
+La primera familia de productos se orienta al segmento gaming, donde el rendimiento y las capacidades gráficas son prioritarias. La implementación GamingComponentFactory crea instancias de GamingRAM, GamingGPU, y GamingStorage. 
+La verdadera potencia del Abstract Factory se manifiesta en la garantía de compatibilidad entre componentes. Cuando el cliente solicita componentes de la factoría gaming, tiene la certeza de que todos los componentes serán coherentes entre sí y optimizados para el mismo propósito.
+
+Patrón Builder
+En el contexto de nuestro sistema, el Builder se implementa para la creación de instancias de la clase Computer, que representa una computadora completa ensamblada. Una computadora moderna es inherentemente un objeto complejo, compuesto por múltiples componentes interdependientes: procesador, memoria RAM, tarjeta gráfica, almacenamiento, carcasa y fuente de alimentación. Cada uno de estos elementos puede variar independientemente, y no todos son necesariamente obligatorios en todas las configuraciones.
+
+La clase Computer actúa como el producto complejo que se está construyendo. Esta clase encapsula referencias a todos los componentes que pueden formar parte de una computadora, junto con propiedades adicionales como el nombre de la carcasa y las especificaciones de la fuente de alimentación. El diseño de esta clase es deliberadamente simple, enfocándose en almacenar los componentes y proporcionar un método showSpecs() para visualizar la configuración completa.
+La clase ComputerBuilder implementa el patrón propiamente dicho, manteniendo una referencia a una instancia de Computer en construcción. Los métodos del builder (setProcessor(), setRAM(), setGPU(), etc.) permiten configurar cada aspecto de la computadora de forma independiente.
+El método build() representa la culminación del proceso de construcción. Este método retorna la instancia de Computer completamente configurada y automáticamente invoca reset() para preparar el builder para una nueva construcción. Esta característica permite que una única instancia del builder sea reutilizada para crear múltiples objetos, mejorando la eficiencia del sistema.
+El método reset() es fundamental para la reutilización del builder. Este método simplemente crea una nueva instancia vacía de Computer, descartando la referencia a cualquier construcción anterior.
+
+Jose Granado CI:27.714.265 POO
